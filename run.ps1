@@ -1,23 +1,13 @@
-# Usage:  .\run.ps1 check 01                        check your exercise of chapter 01
-#         .\run.ps1 book strategy.MiniDuckSimulator run a class of the book's code
-param(
-    [Parameter(Mandatory = $true)][ValidateSet('check', 'book')][string]$Action,
-    [Parameter(Mandatory = $true)][string]$Target
-)
+# Usage:  .\run.ps1 01          run Main of chapter 01
+#         .\run.ps1 check 01    check your exercise of chapter 01
+param([Parameter(Mandatory = $true)][string]$Action, [string]$Chapter)
 Set-Location $PSScriptRoot
 
-if ($Action -eq 'check') {
-    $dir = Get-ChildItem src -Directory -Filter "ch$($Target.PadLeft(2,'0'))_*" | Select-Object -First 1
-    if (-not $dir) { Write-Host "No such chapter: $Target"; exit 1 }
-    $source = 'src'; $out = 'out'
-    $main = "$($dir.Name).ExerciseCheck"
-} else {
-    $source = 'book/src'; $out = 'out/book'
-    $main = "headfirst.designpatterns.$Target"
-    if (-not (Test-Path $source)) { Write-Host 'Book code missing, see README.md'; exit 1 }
-}
+if ($Action -eq 'check') { $class = 'ExerciseCheck' } else { $class = 'Main'; $Chapter = $Action }
+$dir = Get-ChildItem src -Directory -Filter "ch$($Chapter.PadLeft(2,'0'))_*" | Select-Object -First 1
+if (-not $Chapter -or -not $dir) { Write-Host "No such chapter: $Chapter"; exit 1 }
 
-javac -encoding UTF-8 -d $out -sourcepath $source "$source/$($main.Replace('.', '/')).java"
+javac -encoding UTF-8 -d out -sourcepath src "src/$($dir.Name)/$class.java"
 if ($LASTEXITCODE -ne 0) { exit 1 }
-java -cp $out $main
+java -cp out "$($dir.Name).$class"
 exit $LASTEXITCODE

@@ -8,5 +8,3 @@ target/
 *.pdf
 *.epub
 *.mobi
-# 书的官方配套代码：没有开源许可证，只留在本地
-/book/
