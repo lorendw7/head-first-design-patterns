@@ -2,23 +2,32 @@
 
 跟着《Head First Design Patterns》第 2 版（Eric Freeman、Elisabeth Robson）学设计模式的练习仓库。
 
-仓库里的示例场景、代码和练习都是另外编写的，**不包含书中的原文、插图或配套代码**。请自行购买原书；本仓库与作者及 O'Reilly 无关。
+仓库里的练习是另外编写的，**不包含书中的原文、插图或配套代码**。配套代码需按下面的步骤自行下载到本地。请自行购买原书；本仓库与作者及 O'Reilly 无关。
 
 ## 环境
 
-只需要 JDK 21，不用 Maven 或 Gradle。
+需要 JDK 21。在 IDEA 里打开项目根目录的 `pom.xml`（Maven 项目）即可；下面的脚本只用 `javac`，不依赖 Maven。
+
+## 书的配套代码
+
+来自作者的仓库 [bethrobson/Head-First-Design-Patterns](https://github.com/bethrobson/Head-First-Design-Patterns)。它没有开源许可证，所以放在被 git 忽略的 `book/` 目录里，不提交到本仓库。新电脑上执行一次：
+
+```powershell
+git clone https://github.com/bethrobson/Head-First-Design-Patterns.git book
+```
+
+代码在 `book/src/headfirst/designpatterns/` 下，按模式分目录。
 
 ## 运行
 
 Windows PowerShell：
 
 ```powershell
-.\run.ps1 01          # 运行第 1 章示例
-.\run.ps1 check 01    # 检查第 1 章练习
-.\run.ps1 all         # 运行全部示例
+.\run.ps1 book strategy.MiniDuckSimulator   # 运行书里的某个类
+.\run.ps1 check 01                          # 检查第 1 章练习
 ```
 
-macOS / Linux：`./run.sh 01`、`./run.sh check 01`、`./run.sh all`
+macOS / Linux：`./run.sh book strategy.MiniDuckSimulator`、`./run.sh check 01`
 
 练习还没写的时候，`check` 会抛 `UnsupportedOperationException: TODO`，这是正常的起点。
 
@@ -28,7 +37,7 @@ macOS / Linux：`./run.sh 01`、`./run.sh check 01`、`./run.sh all`
 
 1. **先想后读**：看 `Exercise.java` 开头的题目，花 10 分钟按直觉写个方案，记下哪里别扭。
 2. **读书**：书里的提问和小练习动笔做，这本书的设计就是靠互动记忆。
-3. **看示例**：读 `Example.java`，跑一遍，改一处再跑，确认自己知道为什么。
+3. **看示例**：读 `book/` 里对应模式的代码，跑一遍，改一处再跑，确认自己知道为什么。
 4. **做练习**：合上书实现 `Exercise.java`，直到 `check` 全部 `ok`。
 5. **写笔记**：复制 `notes/TEMPLATE.md` 为 `notes/chNN.md`，用自己的话写。
 6. **复习**：第 1、7、30 天各一次：不看代码，说出它解决什么问题、画出结构。

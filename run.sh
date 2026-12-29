@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# Usage: ./run.sh 01 | ./run.sh check 01 | ./run.sh all
+# Usage: ./run.sh check 01 | ./run.sh book strategy.MiniDuckSimulator
 set -euo pipefail
 cd "$(dirname "$0")"
+usage="usage: ./run.sh check 01 | book strategy.MiniDuckSimulator"
+target="${2:?$usage}"
 
-run() {
-    javac -encoding UTF-8 -d out -sourcepath src "src/$1/$2.java"
-    echo "== $1 $2"
-    java -cp out "$1.$2"
-}
-find_chapter() { basename src/ch"$(printf '%02d' "$((10#$1))")"_*; }
-
-case "${1:?usage: ./run.sh 01 | check 01 | all}" in
-    all)   for d in src/ch*; do run "$(basename "$d")" Example; done ;;
-    check) run "$(find_chapter "$2")" ExerciseCheck ;;
-    *)     run "$(find_chapter "$1")" Example ;;
+case "${1:?$usage}" in
+    check) source=src; out=out
+           main="$(basename src/ch"$(printf '%02d' "$((10#$target))")"_*).ExerciseCheck" ;;
+    book)  source=book/src; out=out/book
+           main="headfirst.designpatterns.$target" ;;
+    *)     echo "$usage" >&2; exit 1 ;;
 esac
+
+javac -encoding UTF-8 -d "$out" -sourcepath "$source" "$source/${main//.//}.java"
+java -cp "$out" "$main"

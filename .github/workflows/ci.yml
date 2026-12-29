@@ -11,5 +11,3 @@ jobs:
           java-version: '21'
       - name: Compile everything
         run: javac -encoding UTF-8 -d out $(find src -name '*.java')
-      - name: Run all examples
-        run: bash run.sh all

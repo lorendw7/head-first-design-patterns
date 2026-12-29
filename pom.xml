@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>study</groupId>
+    <artifactId>head-first-design-patterns</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <build>
+        <!-- 沿用现有目录：源码直接放在 src/ 下，run.ps1、run.sh 照常可用 -->
+        <sourceDirectory>src</sourceDirectory>
+    </build>
+
+    <profiles>
+        <!-- 本地有书的配套代码（book/，见 README）时，自动把它加为源码目录 -->
+        <profile>
+            <id>book</id>
+            <activation>
+                <file><exists>book/src</exists></file>
+            </activation>
+            <dependencies>
+                <!-- combined/djview 里的 Servlet 需要 -->
+                <dependency>
+                    <groupId>javax.servlet</groupId>
+                    <artifactId>javax.servlet-api</artifactId>
+                    <version>4.0.1</version>
+                    <scope>provided</scope>
+                </dependency>
+            </dependencies>
+            <build>
+                <plugins>
+                    <!-- 官方代码里这几个文件引用了缺失的类型，无法编译 -->
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-compiler-plugin</artifactId>
+                        <configuration>
+                            <excludes>
+                                <exclude>headfirst/designpatterns/builder/house/HouseDirector.java</exclude>
+                                <exclude>headfirst/designpatterns/builder/pizza/PizzaDirector.java</exclude>
+                                <exclude>headfirst/designpatterns/builder/pizza/MeatPizzaBuilder.java</exclude>
+                                <exclude>headfirst/designpatterns/builder/pizza/VeggiePizzaBuilder.java</exclude>
+                                <exclude>headfirst/designpatterns/prototype/Client.java</exclude>
+                            </excludes>
+                        </configuration>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>build-helper-maven-plugin</artifactId>
+                        <version>3.6.0</version>
+                        <executions>
+                            <execution>
+                                <phase>generate-sources</phase>
+                                <goals><goal>add-source</goal></goals>
+                                <configuration>
+                                    <sources><source>book/src</source></sources>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+</project>
