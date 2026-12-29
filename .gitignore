@@ -1,0 +1,9 @@
+out/
+*.class
+.idea/
+.vscode/
+*.iml
+# 书是版权内容，不要提交
+*.pdf
+*.epub
+*.mobi
